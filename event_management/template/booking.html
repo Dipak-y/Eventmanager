@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Complete Registration{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold h2">Secure Your Spot</h1>
+            <p class="text-secondary">Fill in your details to confirm your attendance.</p>
+        </div>
+        <div class="card p-4 p-md-5">
+            <form action="" method="POST" class="needs-validation">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-secondary">{{ field.label }}</label>
+                    <div class="input-group input-group-lg border rounded-3 overflow-hidden">
+                        <span class="input-group-text bg-light border-0">
+                            {% if field.name == 'cus_name' %}<i class="fas fa-user"></i>
+                            {% elif field.name == 'cus_ph' %}<i class="fas fa-phone"></i>
+                            {% elif field.name == 'name' %}<i class="fas fa-calendar-check"></i>
+                            {% else %}<i class="fas fa-edit"></i>{% endif %}
+                        </span>
+                        {{ field }}
+                    </div>
+                    {% if field.errors %}
+                    <div class="text-danger small mt-2 d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {{ field.errors|striptags }}
+                    </div>
+                    {% endif %}
+                    {% if field.help_text %}
+                    <div class="form-text mt-2">{{ field.help_text }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg py-3">
+                        Complete Booking <i class="fas fa-check-circle ms-2"></i>
+                    </button>
+                </div>
+                <p class="text-center text-secondary small mt-4">
+                    By booking, you agree to our terms of service and event policy.
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
